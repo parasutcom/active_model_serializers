@@ -15,11 +15,13 @@ class RailtieTest < ActiveSupport::TestCase
       end
     end
 
-    test 'mixes ActionController::Serialization into ActionController::Base' do
+    # parasutcom fork: the railtie does not auto-include ActionController::Serialization,
+    # because the app still uses an older, incompatible AMS version in some controllers.
+    test 'does not mix ActionController::Serialization into ActionController::Base' do
       assert ActionController.const_defined?(:Serialization),
         "ActionController::Serialization should be defined, but isn't"
-      assert ::ActionController::Base.included_modules.include?(::ActionController::Serialization),
-        "ActionController::Serialization should be included in ActionController::Base, but isn't"
+      refute ::ActionController::Base.included_modules.include?(::ActionController::Serialization),
+        'ActionController::Serialization should not be included in ActionController::Base, but is'
     end
 
     test 'prepares url_helpers for SerializationContext' do

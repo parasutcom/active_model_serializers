@@ -12,6 +12,10 @@ require 'action_controller'
 require 'action_controller/test_case'
 require 'action_controller/railtie'
 require 'active_model_serializers'
+# parasutcom fork: the railtie does not auto-include ActionController::Serialization.
+# The test suite relies on it for every controller, so include it explicitly here.
+# (railtie_test_isolated.rb boots its own app and asserts that it is NOT auto-included.)
+ActiveSupport.on_load(:action_controller) { include ::ActionController::Serialization }
 # For now, we only restrict the options to serializable_hash/as_json/to_json
 # in tests, to ensure developers don't add any unsupported options.
 # There's no known benefit, at this time, to having the filtering run in
