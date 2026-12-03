@@ -20,7 +20,7 @@ class RailtieTest < ActiveSupport::TestCase
     test 'does not mix ActionController::Serialization into ActionController::Base' do
       assert ActionController.const_defined?(:Serialization),
         "ActionController::Serialization should be defined, but isn't"
-      refute ::ActionController::Base.included_modules.include?(::ActionController::Serialization),
+      refute_includes ::ActionController::Base.included_modules, ::ActionController::Serialization,
         'ActionController::Serialization should not be included in ActionController::Base, but is'
     end
 
