@@ -111,6 +111,10 @@ class JsonApiRendererTest < ActionDispatch::IntegrationTest
 
       make_basic_app
 
+      # parasutcom fork: the railtie does not auto-include ActionController::Serialization,
+      # so a controller that renders jsonapi includes it itself.
+      TestController.include ::ActionController::Serialization
+
       Rails.application.routes.draw do
         (Rails.try(:deprecator) || ActiveSupport::Deprecation).silence do
           match ':action', to: TestController, via: [:get, :post]
